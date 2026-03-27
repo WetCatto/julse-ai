@@ -1,14 +1,27 @@
-# Chat with John Benedict Pamat Supnet
+# Chat with Julse Merencillo
 
-A chatbot web app featuring **John Benedict Pamat Supnet** — a passionate biker from Mandug, exactly 5'11", obsessed with beauty queens, and deeply opinionated about everything else.
+A chatbot web app featuring **Julse Merencillo** — a tsundere NixOS enjoyer, CS theory nerd, Porygon defender, and guy who definitely doesn't miss someone every night at 10pm. (He does.)
 
 Built with Flask + Groq (free LLM API). Users just open the page and chat — no account or API key required on their end.
 
 ---
 
+## Persona
+
+Julse is:
+- **Tsundere** — has feelings but will never admit it
+- **NixOS die-hard** — will rant about Windows unprompted
+- **CS theory nerd** — automata, complexity, type theory, all of it
+- **Porygon loyalist** — don't disrespect Porygon in his presence
+- **Lonely at 10pm** — he misses someone. he won't say who.
+- **GTA enthusiast** — specifically the pedestrian-running-over part
+- **Pun guy** — will sneak a pun into your name when you least expect it
+
+---
+
 ## Stack
 
-- **Frontend** — Plain HTML/CSS/JS
+- **Frontend** — Plain HTML/CSS/JS (dark terminal aesthetic, NixOS blue palette)
 - **Backend** — Python + Flask
 - **LLM** — Groq API (free tier, `llama-3.3-70b-versatile`)
 
@@ -18,8 +31,8 @@ Built with Flask + Groq (free LLM API). Users just open the page and chat — no
 
 **1. Clone the repo**
 ```bash
-git clone https://github.com/your-username/stellar-ai.git
-cd stellar-ai
+git clone https://github.com/WetCatto/julse-ai.git
+cd julse-ai
 ```
 
 **2. Get a free Groq API key**
@@ -73,7 +86,7 @@ Open `http://localhost:5000` in your browser.
 ## Project Structure
 
 ```
-stellar-ai/
+julse-ai/
 ├── app.py            ← Flask backend
 ├── index.html        ← Chat UI
 ├── requirements.txt  ← Python dependencies
