@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Chat with John Benedict</title>
+  <title>Chat with Julse Merencillo</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #1a1a2e;
-      color: #eee;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+      background: #0f1117;
+      color: #cdd6f4;
       display: flex;
       flex-direction: column;
       height: 100vh;
     }
 
     header {
-      background: #16213e;
+      background: #181825;
       padding: 14px 20px;
-      border-bottom: 2px solid #e94560;
+      border-bottom: 2px solid #5277c3;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -29,7 +29,7 @@
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #e94560, #f5a623);
+      background: linear-gradient(135deg, #5277c3, #7ebae4);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -37,8 +37,17 @@
       flex-shrink: 0;
     }
 
-    .header-info h1 { font-size: 1rem; color: #fff; }
-    .header-info p  { font-size: 0.75rem; color: #aaa; }
+    .header-info h1 { font-size: 1rem; color: #cdd6f4; }
+    .header-info p  { font-size: 0.75rem; color: #7ebae4; }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #a6e3a1;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
 
     #chat-window {
       flex: 1;
@@ -49,36 +58,42 @@
       gap: 12px;
     }
 
+    #chat-window::-webkit-scrollbar { width: 6px; }
+    #chat-window::-webkit-scrollbar-track { background: #0f1117; }
+    #chat-window::-webkit-scrollbar-thumb { background: #313244; border-radius: 3px; }
+
     .message {
       max-width: 75%;
       padding: 10px 14px;
-      border-radius: 16px;
-      font-size: 0.92rem;
-      line-height: 1.5;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.6;
       white-space: pre-wrap;
       word-wrap: break-word;
     }
 
     .message.user {
-      background: #0f3460;
+      background: #1e3a5f;
       align-self: flex-end;
-      border-bottom-right-radius: 4px;
+      border-bottom-right-radius: 3px;
+      border: 1px solid #7ebae4;
     }
 
     .message.bot {
-      background: #16213e;
-      border: 1px solid #e94560;
+      background: #181825;
+      border: 1px solid #5277c3;
       align-self: flex-start;
-      border-bottom-left-radius: 4px;
+      border-bottom-left-radius: 3px;
     }
 
     .message.system {
-      background: #2a2a2a;
+      background: #1e1e2e;
       align-self: center;
-      font-size: 0.78rem;
-      color: #888;
-      border-radius: 8px;
+      font-size: 0.75rem;
+      color: #6c7086;
+      border-radius: 6px;
       padding: 6px 12px;
+      border: 1px solid #313244;
     }
 
     .typing {
@@ -89,8 +104,8 @@
     }
 
     .typing span {
-      width: 8px; height: 8px;
-      background: #e94560;
+      width: 7px; height: 7px;
+      background: #7ebae4;
       border-radius: 50%;
       animation: bounce 1.2s infinite;
     }
@@ -99,13 +114,13 @@
 
     @keyframes bounce {
       0%, 80%, 100% { transform: translateY(0); }
-      40% { transform: translateY(-8px); }
+      40% { transform: translateY(-7px); }
     }
 
     #input-area {
       padding: 14px 20px;
-      background: #16213e;
-      border-top: 1px solid #333;
+      background: #181825;
+      border-top: 1px solid #313244;
       display: flex;
       gap: 10px;
     }
@@ -113,49 +128,53 @@
     #user-input {
       flex: 1;
       padding: 10px 14px;
-      border-radius: 20px;
-      border: 1px solid #444;
-      background: #1a1a2e;
-      color: #eee;
-      font-size: 0.92rem;
+      border-radius: 8px;
+      border: 1px solid #313244;
+      background: #0f1117;
+      color: #cdd6f4;
+      font-family: inherit;
+      font-size: 0.88rem;
       outline: none;
       resize: none;
       max-height: 120px;
     }
 
-    #user-input:focus { border-color: #e94560; }
+    #user-input:focus { border-color: #5277c3; }
+    #user-input::placeholder { color: #45475a; }
 
     #send-btn {
       padding: 10px 20px;
-      background: #e94560;
+      background: #5277c3;
       border: none;
-      border-radius: 20px;
+      border-radius: 8px;
       color: #fff;
-      font-size: 0.92rem;
+      font-family: inherit;
+      font-size: 0.88rem;
       cursor: pointer;
       align-self: flex-end;
+      transition: background 0.2s;
     }
 
-    #send-btn:hover { background: #c73652; }
-    #send-btn:disabled { background: #555; cursor: not-allowed; }
+    #send-btn:hover { background: #7ebae4; color: #0f1117; }
+    #send-btn:disabled { background: #313244; color: #45475a; cursor: not-allowed; }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="avatar">🚴</div>
+  <div class="avatar">🐧</div>
   <div class="header-info">
-    <h1>John Benedict Pamat Supnet</h1>
-    <p>Biker from Mandug • 5'11" (NOT 6 feet!) • Pageant Enthusiast</p>
+    <h1>Julse Merencillo</h1>
+    <p><span class="status-dot"></span>NixOS user &bull; CS theorist &bull; it's not like he wants to talk to you or anything</p>
   </div>
 </header>
 
 <div id="chat-window">
-  <div class="message system">Say something to John Benedict...</div>
+  <div class="message system">// say something to Julse... he probably won't care. probably.</div>
 </div>
 
 <div id="input-area">
-  <textarea id="user-input" rows="1" placeholder="Type a message..."></textarea>
+  <textarea id="user-input" rows="1" placeholder="$ type a message..."></textarea>
   <button id="send-btn">Send</button>
 </div>
 
@@ -218,7 +237,7 @@
       addMessage('bot', data.reply);
     } catch (err) {
       removeTyping();
-      addMessage('system', `Error: ${err.message}`);
+      addMessage('system', `// error: ${err.message}`);
     }
 
     sendBtn.disabled = false;
